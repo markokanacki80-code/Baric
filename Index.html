@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="sr">
+  <head>
+    <base target="_top">
+    <meta charset="utf-8">
+    <meta name="color-scheme" content="light">
+    <style>
+      :root {
+        --ink: #203b33;
+        --green: #355d4d;
+        --green-dark: #244538;
+        --sage: #e8eee7;
+        --paper: #fbf8f1;
+        --cream: #f3eddf;
+        --muted: #6f7a70;
+        --line: #e5e2d9;
+        --gold: #d99a51;
+        --white: #fffefa;
+        --shadow: 0 16px 44px rgba(32, 59, 51, .08);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, input, select, textarea { font: inherit; }
+      button, a { -webkit-tap-highlight-color: transparent; }
+      a { color: inherit; }
+      .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+      .topbar { height: 82px; display: flex; align-items: center; }
+      .nav { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+      .brand { display: inline-flex; gap: 11px; align-items: center; text-decoration: none; }
+      .brand-mark {
+        width: 37px; height: 37px; display: grid; place-items: center;
+        border-radius: 12px; color: white; background: var(--green);
+      }
+      .brand-name { font-family: Georgia, serif; font-size: 24px; letter-spacing: -.7px; }
+      .nav-links { display: flex; gap: 34px; align-items: center; font-size: 14px; color: #53655b; }
+      .nav-links a { text-decoration: none; }
+      .nav-links a:hover { color: var(--green-dark); }
+      .nav-cta { padding: 11px 17px; color: white !important; background: var(--green); border-radius: 8px; }
+
+      .hero {
+        min-height: 500px; display: grid; grid-template-columns: 1.06fr .94fr;
+        align-items: center; gap: 46px; padding: 44px 0 73px;
+      }
+      .eyebrow {
+        display: inline-flex; align-items: center; gap: 9px; color: var(--green);
+        font-size: 12px; font-weight: 700; letter-spacing: 1.35px; text-transform: uppercase;
+      }
+      .eyebrow::before { content: ""; width: 21px; height: 1px; background: var(--gold); }
+      h1 {
+        max-width: 570px; margin: 20px 0 18px; font: 400 clamp(43px, 5.3vw, 66px)/1.07 Georgia, serif;
+        letter-spacing: -2.6px;
+      }
+      h1 em { color: var(--green); font-weight: 400; }
+      .hero-copy { max-width: 490px; margin: 0; color: #69756b; font-size: 17px; line-height: 1.75; }
+      .hero-actions { display: flex; align-items: center; gap: 24px; margin-top: 30px; }
+      .button {
+        min-height: 48px; display: inline-flex; align-items: center; justify-content: center;
+        gap: 9px; padding: 0 19px; border: 0; border-radius: 8px; text-decoration: none;
+        cursor: pointer; transition: background .2s, transform .2s;
+      }
+      .button:hover { transform: translateY(-1px); }
+      .button-primary { color: white; background: var(--green); font-weight: 650; }
+      .button-primary:hover { background: var(--green-dark); }
+      .text-link { color: var(--green); font-size: 14px; font-weight: 650; text-decoration: none; }
+      .text-link:hover { text-decoration: underline; }
+      .hero-note { display: flex; align-items: center; gap: 9px; margin-top: 25px; color: #788078; font-size: 12px; }
+      .hero-art {
+        position: relative; min-height: 372px; overflow: hidden; border-radius: 190px 190px 16px 16px;
+        background: #e9eee5; box-shadow: var(--shadow);
+      }
+      .hero-art::before, .hero-art::after { position: absolute; content: ""; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; }
+      .hero-art::before { width: 360px; height: 360px; top: 50%; left: 50%; transform: translate(-50%,-44%); }
+      .hero-art::after { width: 285px; height: 285px; top: 50%; left: 50%; transform: translate(-50%,-44%); }
+      .candle-illustration { position: absolute; width: 100%; height: 100%; inset: 0; }
+      .art-caption {
+        position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+        width: max-content; max-width: calc(100% - 32px); padding: 11px 17px; border-radius: 30px;
+        color: #53655b; background: rgba(255,254,250,.84); font: italic 15px Georgia, serif;
+        box-shadow: 0 4px 16px rgba(32,59,51,.05);
+      }
+      .trust-strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .trust-inner { min-height: 79px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+      .trust-item { display: flex; align-items: center; gap: 11px; color: #59665c; font-size: 13px; }
+      .trust-icon { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; color: var(--green); background: var(--sage); }
+
+      .section { padding: 90px 0; }
+      .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 28px; }
+      .section-heading h2 { margin: 11px 0 0; font: 400 clamp(32px, 4vw, 44px)/1.15 Georgia, serif; letter-spacing: -1.2px; }
+      .section-heading p { max-width: 440px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+      .registry-toolbar { display: flex; gap: 12px; margin-bottom: 22px; }
+      .field-control {
+        width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid var(--line);
+        border-radius: 8px; outline: none; color: var(--ink); background: var(--white);
+      }
+      .field-control:focus { border-color: #74917f; box-shadow: 0 0 0 3px rgba(53,93,77,.1); }
+      .search-box { position: relative; flex: 1; }
+      .search-box svg { position: absolute; left: 14px; top: 15px; color: #819087; pointer-events: none; }
+      .search-box input { padding-left: 42px; }
+      .filter-select { width: 210px; }
+      .listing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .listing-card {
+        min-height: 221px; padding: 22px; border: 1px solid var(--line); border-radius: 12px;
+        background: var(--white); transition: transform .2s, box-shadow .2s;
+      }
+      .listing-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+      .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+      .tag { padding: 6px 9px; border-radius: 20px; color: var(--green); background: var(--sage); font-size: 11px; font-weight: 700; }
+      .card-date { color: #899087; font-size: 11px; }
+      .listing-card h3 { margin: 17px 0 4px; font: 400 21px Georgia, serif; }
+      .card-location { display: flex; gap: 5px; align-items: center; color: #718075; font-size: 12px; }
+      .card-details { min-height: 38px; margin: 14px 0 15px; color: #667269; font-size: 13px; line-height: 1.5; }
+      .card-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 13px; border-top: 1px solid #eeece6; }
+      .card-people { color: #7a837b; font-size: 11px; }
+      .contact-link { color: var(--green); font-size: 12px; font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+      .contact-link:hover { text-decoration: underline; }
+      .empty-state, .loading-state {
+        grid-column: 1 / -1; padding: 44px 20px; border: 1px dashed #d7dcd3;
+        border-radius: 12px; color: var(--muted); text-align: center; background: rgba(255,254,250,.5);
+      }
+      .empty-state strong { display: block; margin-bottom: 7px; color: var(--ink); font: 400 21px Georgia, serif; }
+      .registry-footnote { margin: 16px 0 0; color: #828980; font-size: 11px; line-height: 1.6; }
+
+      .offer-section { padding: 76px 0 84px; background: #eef1e9; }
+      .offer-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; align-items: start; }
+      .offer-intro { padding-top: 12px; }
+      .offer-intro h2 { max-width: 360px; margin: 14px 0; font: 400 42px/1.12 Georgia, serif; letter-spacing: -1.5px; }
+      .offer-intro p { max-width: 350px; margin: 0; color: #6f7b70; font-size: 14px; line-height: 1.75; }
+      .privacy-note { display: flex; gap: 10px; margin-top: 25px; padding: 13px; border-radius: 8px; color: #68756a; background: rgba(255,255,255,.56); font-size: 11px; line-height: 1.55; }
+      .form-card { padding: 30px; border: 1px solid rgba(32,59,51,.06); border-radius: 14px; background: var(--white); box-shadow: 0 12px 35px rgba(32,59,51,.055); }
+      .form-card h3 { margin: 0 0 6px; font: 400 24px Georgia, serif; }
+      .form-subtitle { margin: 0 0 23px; color: var(--muted); font-size: 12px; }
+      .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+      .form-field { display: flex; flex-direction: column; gap: 7px; }
+      .form-field.full { grid-column: 1 / -1; }
+      .form-field label { color: #4a5d50; font-size: 12px; font-weight: 650; }
+      .form-field input, .form-field select, .form-field textarea { font-size: 13px; }
+      .form-field textarea { min-height: 92px; padding: 12px 14px; resize: vertical; }
+      .form-submit-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-top: 19px; }
+      .form-consent { max-width: 260px; color: #838b82; font-size: 10px; line-height: 1.5; }
+      .form-message { display: none; margin-top: 15px; padding: 11px 13px; border-radius: 7px; font-size: 12px; line-height: 1.5; }
+      .form-message.success { display: block; color: #275b3f; background: #e8f3e8; }
+      .form-message.error { display: block; color: #8c3730; background: #f8eae7; }
+      .button:disabled { opacity: .65; cursor: wait; transform: none; }
+      .footer { padding: 27px 0; color: #798178; background: var(--paper); font-size: 11px; }
+      .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+      .footer-brand { color: var(--ink); font: 19px Georgia, serif; }
+      .footer-quote { font: italic 13px Georgia, serif; }
+
+      @media (max-width: 760px) {
+        .wrap { width: min(100% - 36px, 560px); }
+        .topbar { height: 70px; }
+        .nav-links { gap: 14px; }
+        .nav-links a:first-child { display: none; }
+        .nav-cta { padding: 9px 12px; }
+        .hero { grid-template-columns: 1fr; gap: 34px; padding: 40px 0 48px; }
+        .hero-copy { font-size: 15px; }
+        .hero-art { min-height: 330px; width: min(100%, 430px); justify-self: center; }
+        .trust-inner { justify-content: center; flex-wrap: wrap; padding: 15px 0; }
+        .trust-item { flex: 1 1 42%; font-size: 11px; }
+        .section { padding: 65px 0; }
+        .section-heading { display: block; }
+        .section-heading p { margin-top: 13px; }
+        .listing-grid { grid-template-columns: repeat(2, 1fr); }
+        .offer-layout { grid-template-columns: 1fr; gap: 27px; }
+        .offer-intro h2 { max-width: 500px; font-size: 37px; }
+        .offer-intro p { max-width: 520px; }
+        .privacy-note { max-width: 470px; }
+      }
+      @media (max-width: 500px) {
+        .wrap { width: calc(100% - 32px); }
+        .nav-links { gap: 9px; font-size: 12px; }
+        .nav-links a:nth-child(2) { display: none; }
+        .brand-name { font-size: 22px; }
+        .hero { padding-top: 30px; }
+        h1 { font-size: 47px; letter-spacing: -2px; }
+        .hero-actions { gap: 15px; }
+        .button { min-height: 45px; padding: 0 14px; font-size: 12px; }
+        .hero-art { min-height: 292px; }
+        .trust-item { flex-basis: 100%; }
+        .registry-toolbar { flex-direction: column; }
+        .filter-select { width: 100%; }
+        .listing-grid { grid-template-columns: 1fr; }
+        .listing-card { min-height: auto; }
+        .form-card { padding: 21px 17px; }
+        .form-grid { grid-template-columns: 1fr; gap: 13px; }
+        .form-field.full { grid-column: auto; }
+        .form-submit-row { align-items: flex-start; flex-direction: column; }
+        .form-consent { max-width: none; }
+        .footer-inner { align-items: flex-start; flex-direction: column; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="nav wrap" aria-label="Glavna navigacija">
+        <a class="brand" href="#" aria-label="Baric — početna">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="22" viewBox="0 0 20 22" fill="none">
+              <path d="M10 1.5C10 1.5 6.7 5.4 7.9 8.3c.4 1 1.2 1.5 2.1 1.5 1.1 0 1.8-.9 1.8-2.1 1.7 1.8 2.6 3.8 2.6 6a4.4 4.4 0 1 1-8.8 0c0-2.2 1.2-4.1 2.5-5.8C5.1 10 3.4 12.6 3.4 15.1a6.6 6.6 0 0 0 13.2 0c0-5.4-3.1-9.6-6.6-13.6Z" fill="#F5D6A9"/>
+            </svg>
+          </span>
+          <span class="brand-name">Baric</span>
+        </a>
+        <div class="nav-links">
+          <a href="#registar">Registar pomoći</a>
+          <a href="#kako-radi">Kako funkcioniše</a>
+          <a class="nav-cta" href="#ponudi">Ponudi pomoć</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero wrap" id="kako-radi">
+        <div>
+          <span class="eyebrow">Zajedno smo oslonac</span>
+          <h1>Malo dobrote<br>menja <em>sve.</em></h1>
+          <p class="hero-copy">Mesto gde se susreću oni koji mogu da pomognu i oni kojima je pomoć potrebna. Topla reč, siguran smeštaj, obrok — svaki gest je važan.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#registar">Pronađi pomoć <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="#ponudi">Želim da pomognem</a>
+          </div>
+          <div class="hero-note">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 13 3.5v4.1c0 3.1-2.1 5.4-5 6.9-2.9-1.5-5-3.8-5-6.9V3.5l5-2Z" stroke="#718477" stroke-width="1.2"/><path d="m5.7 7.8 1.5 1.5 3.2-3.2" stroke="#718477" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Jednostavno, ljudski i uz poštovanje privatnosti
+          </div>
+        </div>
+        <div class="hero-art" role="img" aria-label="Ilustracija upaljene sveće u mirnom, toplom svetlu">
+          <svg class="candle-illustration" viewBox="0 0 500 430" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 150 -150 0 252 210)" gradientUnits="userSpaceOnUse"><stop stop-color="#E9B76D" stop-opacity=".42"/><stop offset="1" stop-color="#E9B76D" stop-opacity="0"/></radialGradient>
+              <linearGradient id="wax" x1="210" y1="245" x2="292" y2="368" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF8E9"/><stop offset="1" stop-color="#E4D9C5"/></linearGradient>
+              <linearGradient id="flame" x1="251" y1="112" x2="251" y2="190" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF5BD"/><stop offset=".55" stop-color="#F2B554"/><stop offset="1" stop-color="#E7883D"/></linearGradient>
+            </defs>
+            <circle cx="250" cy="216" r="147" fill="url(#glow)"/>
+            <path d="M250 104c-13 22-25 34-25 51a25 25 0 1 0 50 0c0-17-12-29-25-51Z" fill="url(#flame)"/>
+            <path d="M250 136c-7 11-11 17-11 25a11 11 0 1 0 22 0c0-8-4-14-11-25Z" fill="#FFF9D7" fill-opacity=".92"/>
+            <path d="M247 186h6v27h-6z" fill="#78624B"/>
+            <ellipse cx="250" cy="221" rx="54" ry="12" fill="#E8DDCB"/>
+            <path d="M196 221c0-7 24-12 54-12s54 5 54 12v112c0 8-24 14-54 14s-54-6-54-14V221Z" fill="url(#wax)"/>
+            <ellipse cx="250" cy="221" rx="54" ry="12" fill="#F9F1E2"/>
+            <path d="M196 333c0 8 24 14 54 14s54-6 54-14" stroke="#D7CBB7"/>
+            <path d="M211 252c6 4 14 6 22 7" stroke="white" stroke-opacity=".62" stroke-width="3" stroke-linecap="round"/>
+            <path d="M184 355h132" stroke="#A8B49F" stroke-width="2" stroke-linecap="round"/>
+            <path d="M201 355c8-13 24-20 49-20s41 7 49 20" fill="#E1E8DC"/>
+            <path d="M156 315c12-14 25-16 37-6m151 6c-12-14-25-16-37-6" stroke="#A3B29F" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="169" cy="289" r="3" fill="#D9A561"/><circle cx="337" cy="275" r="2.5" fill="#D9A561"/><circle cx="190" cy="188" r="2" fill="#D9A561"/><circle cx="311" cy="194" r="2" fill="#D9A561"/>
+          </svg>
+          <div class="art-caption">„Dobrota je jezik koji svi razumeju.”</div>
+        </div>
+      </section>
+
+      <div class="trust-strip">
+        <div class="trust-inner wrap">
+          <div class="trust-item"><span class="trust-icon" aria-hidden="true">♡</span> Zajednica koja brine</div>
+          <div class="trust-item"><span class="trust-icon" aria-hidden="true">⌂</span> Pomoć počinje od doma</div>
+          <div class="trust-item"><span class="trust-icon" aria-hidden="true">✳</span> Svaki gest se računa</div>
+        </div>
+      </div>
+
+      <section class="section wrap" id="registar">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Otvorena srca, otvorena vrata</span>
+            <h2>Registar pomoći</h2>
+          </div>
+          <p>Pregledaj ponude ljudi iz zajednice i pronađi podršku koja ti je potrebna. Kontaktiraj osobu direktno.</p>
+        </div>
+        <div class="registry-toolbar">
+          <label class="search-box">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.3"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            <input id="search" class="field-control" type="search" placeholder="Pretraži po mestu..." aria-label="Pretraži ponude po mestu">
+          </label>
+          <select id="type-filter" class="field-control filter-select" aria-label="Filtriraj po vrsti pomoći">
+            <option value="">Sve vrste pomoći</option>
+            <option>Smeštaj</option>
+            <option>Hrana</option>
+            <option>Prevoz</option>
+            <option>Odeća i potrepštine</option>
+            <option>Drugo</option>
+          </select>
+        </div>
+        <div id="listing-grid" class="listing-grid" aria-live="polite">
+          <div class="loading-state">Učitavamo ponude pomoći…</div>
+        </div>
+        <p class="registry-footnote">Molimo te da kontakt koristiš odgovorno. Baric povezuje ljude, ali ne proverava identitet ni tačnost ponuda.</p>
+      </section>
+
+      <section class="offer-section" id="ponudi">
+        <div class="offer-layout wrap">
+          <div class="offer-intro">
+            <span class="eyebrow">Budi nečiji oslonac</span>
+            <h2>Imaš nešto da ponudiš?</h2>
+            <p>Siguran krevet, topli obrok, prevoz ili samo malo vremena — tvoja pomoć može nekome značiti sve.</p>
+            <div class="privacy-note">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="7" rx="1.4" stroke="#617366" stroke-width="1.2"/><path d="M5.2 7V4.8a2.8 2.8 0 0 1 5.6 0V7" stroke="#617366" stroke-width="1.2"/></svg>
+              Tvoj kontakt će biti vidljiv posetiocima registra. Podeli samo podatke koje želiš da drugi koriste za kontakt.
+            </div>
+          </div>
+          <form id="offer-form" class="form-card">
+            <h3>Dodaj ponudu pomoći</h3>
+            <p class="form-subtitle">Polja označena zvezdicom su obavezna.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="name">Ime ili naziv *</label>
+                <input class="field-control" id="name" name="name" maxlength="80" autocomplete="name" required placeholder="Kako da te oslovimo?">
+              </div>
+              <div class="form-field">
+                <label for="city">Mesto *</label>
+                <input class="field-control" id="city" name="city" maxlength="80" required placeholder="Grad ili opština">
+              </div>
+              <div class="form-field">
+                <label for="help-type">Vrsta pomoći *</label>
+                <select class="field-control" id="help-type" name="type" required>
+                  <option value="" disabled selected>Izaberi pomoć</option>
+                  <option>Smeštaj</option>
+                  <option>Hrana</option>
+                  <option>Prevoz</option>
+                  <option>Odeća i potrepštine</option>
+                  <option>Drugo</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="people">Broj osoba (ako je primenljivo)</label>
+                <input class="field-control" id="people" name="people" type="number" min="1" max="999" inputmode="numeric" placeholder="Na primer, 2">
+              </div>
+              <div class="form-field full">
+                <label for="details">Detalji ponude</label>
+                <textarea class="field-control" id="details" name="details" maxlength="600" placeholder="Napiši ukratko šta možeš da ponudiš i kada..."></textarea>
+              </div>
+              <div class="form-field full">
+                <label for="contact">Telefon ili email *</label>
+                <input class="field-control" id="contact" name="contact" maxlength="120" autocomplete="email" required placeholder="Kako da ti se jave zainteresovani?">
+              </div>
+            </div>
+            <div class="form-submit-row">
+              <span class="form-consent">Slanjem potvrđuješ da si saglasan/na da se ovi podaci prikažu u registru pomoći.</span>
+              <button id="submit-button" class="button button-primary" type="submit">Objavi ponudu <span aria-hidden="true">→</span></button>
+            </div>
+            <div id="form-message" class="form-message" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner wrap">
+        <span class="footer-brand">Baric</span>
+        <span class="footer-quote">Kad delimo dobrotu, ima je više.</span>
+        <span>Sa pažnjom, za zajednicu.</span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var listings = [];
+        var grid = document.getElementById('listing-grid');
+        var form = document.getElementById('offer-form');
+        var submitButton = document.getElementById('submit-button');
+        var message = document.getElementById('form-message');
+        var search = document.getElementById('search');
+        var typeFilter = document.getElementById('type-filter');
+
+        function escapeHtml(value) {
+          return String(value || '').replace(/[&<>"']/g, function (character) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character];
+          });
+        }
+
+        function contactMarkup(value) {
+          var contact = String(value || '').trim();
+          var email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+          var phone = /^\+?[0-9][0-9\s().-]{5,23}$/.test(contact);
+          if (!email && !phone) return '<span class="contact-link">' + escapeHtml(contact) + '</span>';
+          var href = email ? 'mailto:' + encodeURIComponent(contact) : 'tel:' + contact.replace(/[^\d+]/g, '');
+          return '<a class="contact-link" href="' + escapeHtml(href) + '">' + escapeHtml(contact) + '</a>';
+        }
+
+        function renderListings() {
+          var query = search.value.trim().toLocaleLowerCase('sr');
+          var selectedType = typeFilter.value;
+          var filtered = listings.filter(function (item) {
+            return item.city.toLocaleLowerCase('sr').indexOf(query) !== -1 &&
+              (!selectedType || item.type === selectedType);
+          });
+
+          if (!filtered.length) {
+            var title = listings.length ? 'Nema rezultata pretrage' : 'Ovde počinje priča o pomoći';
+            var description = listings.length
+              ? 'Probaj drugu pretragu ili izaberi drugu vrstu pomoći.'
+              : 'Trenutno nema objavljenih ponuda. Ako možeš, budi prvi/a koji će ponuditi pomoć.';
+            grid.innerHTML = '<div class="empty-state"><strong>' + title + '</strong>' + description + '</div>';
+            return;
+          }
+
+          grid.innerHTML = filtered.map(function (item) {
+            var details = item.details || 'Za više informacija kontaktiraj osobu koja nudi pomoć.';
+            var people = item.people ? 'Može pomoći ' + escapeHtml(item.people) + ' osobama' : 'Dostupna pomoć';
+            return '<article class="listing-card">' +
+              '<div class="card-top"><span class="tag">' + escapeHtml(item.type) + '</span><span class="card-date">' + escapeHtml(item.date) + '</span></div>' +
+              '<h3>' + escapeHtml(item.name) + '</h3>' +
+              '<div class="card-location"><span aria-hidden="true">⌖</span>' + escapeHtml(item.city) + '</div>' +
+              '<p class="card-details">' + escapeHtml(details) + '</p>' +
+              '<div class="card-bottom"><span class="card-people">' + people + '</span>' + contactMarkup(item.contact) + '</div>' +
+              '</article>';
+          }).join('');
+        }
+
+        function showMessage(text, kind) {
+          message.textContent = text;
+          message.className = 'form-message ' + kind;
+        }
+
+        function loadListings() {
+          google.script.run
+            .withSuccessHandler(function (data) {
+              listings = Array.isArray(data) ? data : [];
+              renderListings();
+            })
+            .withFailureHandler(function () {
+              grid.innerHTML = '<div class="empty-state"><strong>Registar trenutno nije dostupan</strong>Osveži stranicu za nekoliko trenutaka.</div>';
+            })
+            .getListings();
+        }
+
+        search.addEventListener('input', renderListings);
+        typeFilter.addEventListener('change', renderListings);
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          if (!form.reportValidity()) return;
+
+          var values = new FormData(form);
+          var data = {};
+          values.forEach(function (value, key) { data[key] = String(value); });
+          submitButton.disabled = true;
+          submitButton.textContent = 'Objavljivanje…';
+          message.className = 'form-message';
+
+          google.script.run
+            .withSuccessHandler(function () {
+              form.reset();
+              showMessage('Hvala ti — ponuda je objavljena i sada je vidljiva u registru.', 'success');
+              submitButton.disabled = false;
+              submitButton.innerHTML = 'Objavi ponudu <span aria-hidden="true">→</span>';
+              loadListings();
+              document.getElementById('registar').scrollIntoView({ behavior: 'smooth' });
+            })
+            .withFailureHandler(function (error) {
+              showMessage(error && error.message ? error.message : 'Ponudu nije bilo moguće sačuvati. Pokušaj ponovo.', 'error');
+              submitButton.disabled = false;
+              submitButton.innerHTML = 'Objavi ponudu <span aria-hidden="true">→</span>';
+            })
+            .submitListing(data);
+        });
+
+        loadListings();
+      })();
+    </script>
+  </body>
+</html>
